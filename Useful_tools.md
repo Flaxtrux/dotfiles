@@ -13,6 +13,7 @@
 - **direnv**: automatically loads and unloads environment variables based on the current directory.
 - **just**: Make aliases in a project's root using a `justfile`.
 - **lazydocker**: TUI for managing Docker/Podman containers, images, and logs.
+- **fzf**: general-purpose fuzzy finder that filters any list piped into it. Shell bindings: `C-t` to paste a file path, `C-r` for history search, `Alt-C` to cd into a directory.
 ### Less useful or more specific command line utilities
 - **avahi-browse**: lists local network services discovered via mDNS/Bonjour (printers, NAS, etc.).
 - **nmap**: network and port scanner.
