@@ -70,6 +70,7 @@ This function should only modify configuration layer settings."
    dotspacemacs-additional-packages '(typst-ts-mode
                                       typst-preview
                                       powershell
+                                      gptel
                                       (black-and-white-theme :location local))
 
    ;; A list of packages that cannot be updated.
@@ -181,7 +182,7 @@ It should only modify the values of Spacemacs settings."
    ;; Show numbers before the startup list lines. (default t)
    dotspacemacs-show-startup-list-numbers t
 
-   ;; The minimum delay in seconds between number key presses. (default 0.4)
+   ;; The maximum delay in seconds between number key presses. (default 0.4)
    dotspacemacs-startup-buffer-multi-digit-delay 0.4
 
    ;; If non-nil, show file icons for entries and headings on Spacemacs home buffer.
@@ -231,8 +232,8 @@ It should only modify the values of Spacemacs settings."
    dotspacemacs-colorize-cursor-according-to-state t
 
    ;; Default font or prioritized list of fonts. This setting has no effect when
-   ;; running Emacs in terminal. The font set here will be used for default and
-   ;; fixed-pitch faces. The `:size' can be specified as
+   ;; running Emacs in terminal. The font set here will be used for `default' and
+   ;; `fixed-pitch' faces. The `:size' can be specified as
    ;; a non-negative integer (pixel size), or a floating-point (point size).
    ;; Point size is recommended, because it's device independent. (default 10.0)
    dotspacemacs-default-font '("Source Code Pro"
@@ -349,9 +350,12 @@ It should only modify the values of Spacemacs settings."
    ;; Spacemacs on Windows. Refer the FAQ.org "load-hints" session for details.
    dotspacemacs-enable-load-hints nil
 
-   ;; If t, enable the `package-quickstart' feature to avoid full package
-   ;; loading, otherwise no `package-quickstart' attemption (default nil).
-   ;; Refer the FAQ.org "package-quickstart" section for details.
+   ;; If non-nil, enable the `package-quickstart' feature to avoid activating
+   ;; all package autoloads one by one.
+   ;; Requires building and maintaining a quickstart autoload file for all
+   ;; installed packages.
+   ;; Refer to the FAQ.org "package-quickstart" section for details.
+   ;; (default nil)
    dotspacemacs-enable-package-quickstart nil
 
    ;; If non-nil a progress bar is displayed when spacemacs is loading. This
@@ -447,7 +451,9 @@ It should only modify the values of Spacemacs settings."
 
    ;; If non-nil pressing the closing parenthesis `)' key in insert mode passes
    ;; over any automatically added closing parenthesis, bracket, quote, etc...
-   ;; This can be temporary disabled by pressing `C-q' before `)'. (default nil)
+   ;; This can be temporary disabled by pressing `C-q' before `)'.
+   ;; Only effective when `dotspacemacs-activate-smartparens-mode' is non-nil.
+   ;; Redundant when `smartparens-strict-mode' is enabled. (default nil)
    dotspacemacs-smart-closing-parenthesis nil
 
    ;; Select a scope to highlight delimiters. Possible values are `any',
@@ -614,6 +620,45 @@ La salida es interactiva (comint), así que se puede escribir en ella."
   (with-eval-after-load 'markdown-mode
     (advice-add 'markdown-match-italic :override #'ignore)
     (advice-add 'markdown-match-bold :override #'ignore))
+
+  ;; --- gptel -> FreeLLMAPI -------------------------------------------------
+  ;; Nothing hard-coded: the endpoint URL and the API key live in ~/.secrets.
+  ;;   ~/.secrets/freellmapi-url.env  ->  FREELLMAPI_URL=http://host:port
+  ;;   ~/.secrets/freellmapi.env      ->  FREELLMAPI_KEY=freellmapi-...
+  (require 'url-parse)
+  (defun my/secret-var (file var)
+    "Return the value of VAR from the env-style FILE, or nil if missing."
+    (let ((path (expand-file-name file)))
+      (when (file-readable-p path)
+        (with-temp-buffer
+          (insert-file-contents path)
+          (goto-char (point-min))
+          (when (re-search-forward
+                 (format "^\\(?:export[ \t]+\\)?%s=\\(.*\\)$" (regexp-quote var))
+                 nil t)
+            (string-trim (match-string 1) "[\"' \t]+" "[\"' \t]+"))))))
+  (with-eval-after-load 'gptel
+    (let* ((base (my/secret-var "~/.secrets/freellmapi-url.env" "FREELLMAPI_URL"))
+           (url  (and base (url-generic-parse-url base))))
+      (if (not (and url (url-host url)))
+          (message "gptel: FREELLMAPI_URL not found in ~/.secrets/freellmapi-url.env")
+        (setq gptel-backend
+              (gptel-make-openai "FreeLLMAPI"
+                :host (if (url-portspec url)
+                          (format "%s:%d" (url-host url) (url-portspec url))
+                        (url-host url))
+                :protocol (or (url-type url) "http")
+                :endpoint "/v1/chat/completions"
+                :stream t
+                :key (lambda ()
+                       (my/secret-var "~/.secrets/freellmapi.env" "FREELLMAPI_KEY"))
+                :models '(auto local-pc))
+              gptel-model 'auto))))
+  (spacemacs/declare-prefix "og" "gptel")
+  (spacemacs/set-leader-keys
+    "ogg" #'gptel
+    "ogs" #'gptel-send
+    "ogm" #'gptel-menu)
   )
 
 
