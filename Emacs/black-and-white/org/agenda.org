@@ -1,0 +1,7 @@
+#+TITLE: Agenda
+#+FILETAGS: :agenda:
+
+# This is your starter agenda. Add real tasks and dates as they come up.
+
+* Tasks
+* Someday

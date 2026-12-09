@@ -14,8 +14,8 @@ The TeX packages are needed by Org's LaTeX/Beamer export:
 
 - `texlive-xetex` — `xelatex` and its format
 - `texlive-latexrecommended` — Beamer (`beamer.cls`, Madrid theme)
-- `texlive-latexextra` — `capt-of.sty` and `wrapfig.sty` used by Org's default template
-- `texlive-fontsrecommended` — fonts used by the Madrid theme
+- `texlive-latexextra` — `capt-of.sty`, `wrapfig.sty`, and the metropolis theme
+- `texlive-fontsrecommended` — fonts used by the Beamer themes
 - `texlive-plaingeneric` — `ulem.sty`
 - `texlive-binextra` — `latexmk`
 
@@ -49,14 +49,33 @@ Launch Emacs and let spacemacs install, after that copy the .spacemacs file into
 ```bash
 cp ~/dotfiles/Emacs/black-and-white/.spacemacs ~/.spacemacs
 ```
+## Org files
+The repo ships a starter Org tree in `Emacs/black-and-white/org/`. On a
+fresh machine:
+
+```bash
+cp -r ~/dotfiles/Emacs/black-and-white/org ~/org
+mkdir -p ~/org/presentations/build
+```
+
+If `~/org` already exists, back it up first:
+
+```bash
+mv ~/org ~/org.bak
+```
+
+`autoinstall.sh` does this automatically and moves an existing `~/org` to a
+timestamped `~/org.bak.*` before copying the starter tree.
+
 ## Org mode + Beamer
 The included `.spacemacs` sets `org-directory` to `~/org/` and builds the
-agenda from `~/org/agenda.org` and `~/org/notes.org`. Create those files
-(or edit `org-agenda-files`) before opening the agenda.
+agenda from `~/org/agenda.org` and `~/org/notes.org`. The starter tree above
+provides both files.
 
 Beamer presentations export with `C-c C-e l O` (`C-c C-e l P` exports
 without opening). Generated `.tex`, `.pdf`, and auxiliary files are kept in
-the presentation's `build/` directory via `#+EXPORT_FILE_NAME`.
+the presentation's `build/` directory via `#+EXPORT_FILE_NAME`; build
+artifacts are not tracked in the repo.
 
 Launch and use! If the icons look broken, run `M-x all-the-icons-install-fonts`.
 

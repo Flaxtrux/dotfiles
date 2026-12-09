@@ -1,0 +1,92 @@
+#+TITLE: Org mode quick reference
+#+STARTUP: overview
+
+# A short, hands-on reference for the Org workflow used here.
+# Keep this file around: it is also part of `org-agenda-files'.
+
+* Headings
+  Org builds an outline from stars at the beginning of a line.
+
+  - =*= is a top-level heading.
+  - =**= is a subheading.
+  - =***= is a sub-subheading.
+
+  Press =TAB= on a heading to fold or unfold it. =S-TAB= cycles the whole
+  buffer between overview, contents, and show-all.
+
+* Task states and TODO keywords
+  A heading can carry a keyword such as =TODO= or =DONE=.
+
+  - =C-c C-t= cycles the TODO state of the heading at point.
+  - =C-c C-s= schedules the item (adds a =SCHEDULED:= timestamp).
+  - =C-c C-d= sets a deadline (adds a =DEADLINE:= timestamp).
+  - =C-c a= opens the agenda dispatcher; =a= there shows the agenda.
+    In Spacemacs, =SPC a o a= opens the agenda list directly and
+    =SPC a o o= opens the dispatcher.
+
+  Example:
+
+  ** TODO Write the first draft
+  ** DONE Set up the Org directory
+
+* Scheduling and deadlines
+  Scheduled items and deadlines appear in the agenda. They are ordinary
+  timestamps attached to a heading, for example:
+
+  #+BEGIN_EXAMPLE
+  ** TODO Submit the report
+     DEADLINE: <2026-12-20 Sun>
+  #+END_EXAMPLE
+
+  Put the cursor on a timestamp and use =S-<left>/<right>= to shift it by
+  one day, or =S-<up>/<down>= to shift it by one week.
+
+* Tables and table formulas
+  Tables use =|= to separate cells. Press =TAB= inside a table to align
+  it and move to the next field.
+
+  #+BEGIN_EXAMPLE
+  | Item     | Qty | Price | Total |
+  |----------+-----+-------+-------|
+  | Notebook |   2 |  3.50 |  7.00 |
+  | Pen      |   3 |  1.25 |  3.75 |
+  |----------+-----+-------+-------|
+  | Total    |     |       | 10.75 |
+  #+TBLFM: $4=$2*$3::@4$4=vsum(@2$4..@3$4)
+  #+END_EXAMPLE
+
+  =$4=$2*$3= fills the Total column. The second formula sums the two
+  totals into the last row. Put point on the =#+TBLFM= line and press
+  =C-c C-c= to recalculate.
+
+* Source blocks
+  Source blocks start with =#+BEGIN_SRC= and end with =#+END_SRC=. The
+  language name selects the Babel backend.
+
+  #+BEGIN_EXAMPLE
+  #+BEGIN_SRC python
+  print("Hello from Org")
+  #+END_SRC
+  #+END_EXAMPLE
+
+  - =C-c C-c= inside a block evaluates it (Org asks for confirmation the
+    first time).
+  - =C-c '= edits the block in a dedicated buffer.
+  - Babel languages enabled in this setup: Org, Shell, Python, and Emacs
+    Lisp. PowerShell is intentionally not enabled.
+
+* Exporting
+  =C-c C-e= opens the export dispatcher. From there:
+
+  - =h h= exports HTML.
+  - =l P= exports a Beamer PDF (Beamer-specific menu entry).
+  - =l O= exports a Beamer PDF and opens it.
+  - =l p= / =l o= are the generic LaTeX PDF entries and also work.
+  - =l b= exports a Beamer LaTeX file; =l L= exports plain LaTeX.
+
+  In this Org version (9.8.10) the =l= submenu shows both sets:
+  LaTeX (L l p o) and Beamer (B b P O).
+
+  The Beamer presentation in =presentations/= uses the same dispatcher;
+  because of its =#+LATEX_CLASS: beamer= line, the LaTeX export produces
+  slides.

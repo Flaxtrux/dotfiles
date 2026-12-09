@@ -1,0 +1,52 @@
+#+TITLE: First Presentation
+#+AUTHOR: Flavius Víctor Caruntu Pal
+#+DATE: 2026-12-09
+#+LATEX_CLASS: beamer
+#+LATEX_COMPILER: xelatex
+#+BEAMER_THEME: metropolis
+#+EXPORT_FILE_NAME: build/first-presentation
+#+OPTIONS: toc:nil H:2
+
+* Introduction
+** Welcome
+   - This is a starter Beamer presentation written in Org mode.
+   - Each second-level heading is one slide.
+   - Edit the text directly and export again.
+** What Org mode gives us
+   - Plain-text source that stays readable in Git.
+   - TODO lists, agenda, tables, and code blocks.
+   - One file can export to PDF, HTML, or Typst.
+
+* A few Org features
+** Bullet lists
+   - Bullets are just lines starting with =-= or =+=.
+   - Nested items use indentation.
+     - Like this.
+     - And this.
+   - Use =C-c C-e l O= to build and open the PDF.
+** A simple table
+   | Feature   | Status |
+   |-----------+--------|
+   | Headings  | Ready  |
+   | TODO list | Ready  |
+   | Tables    | Ready  |
+   | Beamer    | Ready  |
+** A Python example
+   #+BEGIN_SRC python :exports code
+   def greet(name):
+       return f"Hello, {name}!"
+
+   print(greet("Org"))
+   #+END_SRC
+
+   This block is exported as source code. It is not evaluated during
+   export, and it has no =:eval= header, so nothing runs automatically.
+
+* Conclusion
+** Wrap-up
+   - Org files live in =~/org/=.
+   - The agenda is built from =agenda.org= and =notes.org=.
+   - Beamer export uses XeLaTeX and the Madrid theme.
+   - Generated files stay in =build/=.
+   - Next step: replace the placeholder author and title, then add your
+     own slides.

@@ -37,6 +37,13 @@ Emacs_Installer() {
     mkdir -p ~/.emacs.d/private/themes
     cp "$ruta/Emacs/black-and-white/black-and-white-theme.el" ~/.emacs.d/private/themes/
     cp "$ruta/Emacs/black-and-white/.spacemacs" ~/.spacemacs
+    # Starter Org tree. Back up an existing ~/org instead of overwriting it.
+    if [ -d ~/org ]; then
+        mv ~/org ~/org.bak.$(date +%Y%m%d-%H%M%S)
+    fi
+    cp -a "$ruta/Emacs/black-and-white/org" ~/org
+    mkdir -p ~/org/presentations/build
+    echo "${AMARILLO}Org: árbol inicial copiado a ~/org (build/ vacío, se regenera al exportar).${NC}"
     echo "${AMARILLO}Emacs: abre Emacs y espera a que Spacemacs termine de instalar los paquetes.${NC}"
 }
 Zsh_Installer() {
