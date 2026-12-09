@@ -660,9 +660,38 @@ La salida es interactiva (comint), así que se puede escribir en ella."
     "ogg" #'gptel
     "ogs" #'gptel-send
     "ogm" #'gptel-menu)
-  ;; --- Org mode -> Typst exporter --------------------------------
+  ;; --- Org mode: files, agenda, Babel, and exporters --------------------
+  ;; Keep all Org documents in one place and feed the agenda from the
+  ;; files that actually exist.
+  (setq org-directory (expand-file-name "~/org/"))
+  (setq org-agenda-files
+        (list (expand-file-name "agenda.org" org-directory)
+              (expand-file-name "notes.org" org-directory)))
+
+  ;; Babel: enable only these languages. PowerShell/pwsh stays disabled.
   (with-eval-after-load 'org
+    (org-babel-do-load-languages
+     'org-babel-load-languages
+     '((org . t)
+       (shell . t)
+       (python . t)
+       (emacs-lisp . t))))
+
+  ;; Exporters, loaded once Org's export framework is available.
+  ;; `ox-beamer' registers the "beamer" class in `org-latex-classes';
+  ;; `ox-typst' provides the Typst backend. Both are loaded lazily, so
+  ;; they work on the first export without any manual `require'.
+  (with-eval-after-load 'ox
+    (require 'ox-beamer)
     (require 'ox-typst))
+
+  ;; LaTeX/PDF pipeline: latexmk drives XeLaTeX and writes every
+  ;; generated file next to the exported .tex. The starter presentation
+  ;; sets `#+EXPORT_FILE_NAME: build/first-presentation', so its .tex,
+  ;; .pdf, and auxiliary files are created in the build/ folder; Org
+  ;; removes the intermediates again after a successful build.
+  (setq org-latex-pdf-process
+        '("latexmk -f -pdf -%latex -interaction=nonstopmode -synctex=1 -output-directory=%o %f"))
   )
 
 

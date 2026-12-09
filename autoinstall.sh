@@ -23,7 +23,9 @@ fi
 echo "${AMARILLO}AVISO: ejecuta este script una sola vez.${NC}"
 Emacs_Installer() {
     echo "${CIAN}${NEGRITA}==> Instalando Emacs${NC}"
-    sudo pacman -S --needed emacs-wayland git adobe-source-code-pro-fonts tinymist
+    sudo pacman -S --needed emacs-wayland git adobe-source-code-pro-fonts tinymist \
+        texlive-xetex texlive-latexrecommended texlive-latexextra \
+        texlive-fontsrecommended texlive-plaingeneric texlive-binextra
     if [ -n "$AUR" ]; then
         "$AUR" -S --needed powershell-bin
     else
