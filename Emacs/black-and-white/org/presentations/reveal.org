@@ -1,0 +1,34 @@
+#+TITLE: My Talk
+#+AUTHOR: Flavius Víctor Caruntu Pal
+#+OPTIONS: toc:nil num:nil
+#+REVEAL_THEME: black
+#+REVEAL_TRANS: slide
+#+EXPORT_FILE_NAME: build/reveal
+
+* Intro
+- First point
+- Second point
+
+* Details
+** A vertical sub-slide
+Some text here.
+
+** Code example
+#+BEGIN_SRC python :results output :exports both
+print("hello")
+#+END_SRC
+
+#+RESULTS:
+: hello
+
+* Fragments
+#+ATTR_REVEAL: :frag (appear)
+- Appears first
+- Then this
+- Then this
+
+* Speaker notes
+Visible slide content.
+#+BEGIN_NOTES
+Only you see this (press S in the browser).
+#+END_NOTES

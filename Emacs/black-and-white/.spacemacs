@@ -72,6 +72,7 @@ This function should only modify configuration layer settings."
                                       powershell
                                       gptel
                                       ox-typst
+                                      org-re-reveal
                                       (black-and-white-theme :location local))
 
    ;; A list of packages that cannot be updated.
@@ -683,7 +684,16 @@ La salida es interactiva (comint), así que se puede escribir en ella."
   ;; they work on the first export without any manual `require'.
   (with-eval-after-load 'ox
     (require 'ox-beamer)
-    (require 'ox-typst))
+    (require 'ox-typst)
+    (require 'org-re-reveal))
+
+  ;; reveal.js export (org-re-reveal): HTML slides from Org. Loads reveal.js
+  ;; from a CDN by default, so no local copy is needed. Export with
+  ;; `C-c C-e v v' (file) or `C-c C-e v b' (file + open in browser).
+  ;; A remote root can't be version-guessed, so pin both the CDN version
+  ;; and `org-re-reveal-revealjs-version' (they must match: 4.x here).
+  (setq org-re-reveal-root "https://cdn.jsdelivr.net/npm/reveal.js@4.6.1"
+        org-re-reveal-revealjs-version "4")
 
   ;; LaTeX/PDF pipeline: latexmk drives XeLaTeX and writes every
   ;; generated file next to the exported .tex. The starter presentation
