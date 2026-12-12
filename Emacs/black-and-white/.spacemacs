@@ -695,6 +695,31 @@ La salida es interactiva (comint), así que se puede escribir en ella."
   (setq org-re-reveal-root "https://cdn.jsdelivr.net/npm/reveal.js@4.6.1"
         org-re-reveal-revealjs-version "4")
 
+  ;; Create the output folder on export. With `#+EXPORT_FILE_NAME: build/x'
+  ;; the export used to fail if build/ did not exist; now it is created.
+  ;; Applies to every backend (LaTeX/PDF, Beamer, HTML, reveal.js, Typst).
+  (defun my/org-export-ensure-output-dir (file)
+    "Create the parent directory of FILE, then return FILE."
+    (when (and file (stringp file))
+      (make-directory (file-name-directory (expand-file-name file)) t))
+    file)
+  (with-eval-after-load 'ox
+    (advice-add 'org-export-output-file-name :filter-return
+                #'my/org-export-ensure-output-dir))
+
+  ;; Org lists: RET inside a list item creates the next item (with its
+  ;; bullet, or checkbox); outside a list it is a normal RET. Pressing RET
+  ;; on an empty item ends the list.
+  (defun my/org-smart-return ()
+    "En una lista, crea el siguiente elemento; si no, Enter normal."
+    (interactive)
+    (if (org-at-item-p)
+        (org-meta-return)
+      (org-return)))
+  (with-eval-after-load 'org
+    (evil-define-key 'insert org-mode-map
+      (kbd "RET") #'my/org-smart-return))
+
   ;; LaTeX/PDF pipeline: latexmk drives XeLaTeX and writes every
   ;; generated file next to the exported .tex. The starter presentation
   ;; sets `#+EXPORT_FILE_NAME: build/first-presentation', so its .tex,
