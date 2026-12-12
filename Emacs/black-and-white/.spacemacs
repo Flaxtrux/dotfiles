@@ -711,11 +711,36 @@ La salida es interactiva (comint), así que se puede escribir en ella."
   ;; bullet, or checkbox); outside a list it is a normal RET. Pressing RET
   ;; on an empty item ends the list.
   (defun my/org-smart-return ()
-    "En una lista, crea el siguiente elemento; si no, Enter normal."
+    "En una lista, salta de línea y pone el siguiente marcador; si no, Enter normal.
+Mantiene la sangría, incrementa los números y repite la casilla `[ ]'.
+En un elemento vacío lo borra y termina la lista."
     (interactive)
-    (if (org-at-item-p)
-        (org-meta-return)
-      (org-return)))
+    (let ((line (and (org-at-item-p)
+                     (buffer-substring-no-properties
+                      (line-beginning-position) (line-end-position)))))
+      (if (not (and line
+                    (string-match
+                     "^\\([ \t]*\\)\\(?:\\([-+*]\\)\\|\\([0-9]+\\)\\([.)]\\)\\)\\([ \t]+\\)\\(\\[[ X-]\\][ \t]*\\)?\\(.*\\)$"
+                     line)))
+          (org-return)
+        (let ((indent (match-string 1 line))
+              (bullet (match-string 2 line))
+              (num    (match-string 3 line))
+              (delim  (match-string 4 line))
+              (space  (match-string 5 line))
+              (check  (match-string 6 line))
+              (rest   (match-string 7 line)))
+          (if (string-empty-p (string-trim rest))
+              ;; Elemento vacío: borrarlo y salir de la lista.
+              (delete-region (line-beginning-position) (line-end-position))
+            (newline)
+            (insert indent
+                    (if num
+                        (format "%d%s" (1+ (string-to-number num)) delim)
+                      bullet)
+                    space
+                    (if check "[ ] " ""))
+            (when num (ignore-errors (org-list-repair))))))))
   (with-eval-after-load 'org
     (evil-define-key 'insert org-mode-map
       (kbd "RET") #'my/org-smart-return))
