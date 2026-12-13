@@ -707,6 +707,19 @@ La salida es interactiva (comint), así que se puede escribir en ella."
     (advice-add 'org-export-output-file-name :filter-return
                 #'my/org-export-ensure-output-dir))
 
+  ;; Save the recent-files list every 5 minutes (and on exit, as usual), so
+  ;; the start screen (`g r' to refresh) shows files from this session.
+  (with-eval-after-load 'recentf
+    (run-at-time 300 300 #'recentf-save-list))
+
+  ;; Spacemacs hides everything under `org-directory' and the agenda files
+  ;; from the start screen's "Recent Files". Hide those two variables from
+  ;; that one function so ~/org/ files show up there too.
+  (advice-add 'spacemacs-buffer//insert-recent-files :around
+              (lambda (fn &rest args)
+                (cl-progv '(org-directory org-agenda-files) '(nil nil)
+                  (apply fn args))))
+
   ;; Org lists: RET inside a list item creates the next item (with its
   ;; bullet, or checkbox); outside a list it is a normal RET. Pressing RET
   ;; on an empty item ends the list.
