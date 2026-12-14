@@ -1,0 +1,18 @@
+#!/bin/sh
+# ~/.local/bin/power-menu  (chmod +x)
+
+# Pide confirmación; "No" va primero para que Enter cancele por defecto
+confirm() {
+    ans=$(printf "No\nSí\n" | fuzzel --dmenu -p "$1: ¿seguro? " --lines 2)
+    [ "$ans" = "Sí" ]
+}
+
+choice=$(printf "Bloquear\nSuspender\nSalir\nReiniciar\nApagar\n" | fuzzel --dmenu -p "Sistema: " --lines 5)
+
+case "$choice" in
+    Bloquear)   loginctl lock-session ;;
+    Suspender)  systemctl suspend ;;
+    Salir)      confirm "Salir" && { command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'; } ;;
+    Reiniciar)  confirm "Reiniciar" && systemctl reboot ;;
+    Apagar)     confirm "Apagar" && systemctl poweroff ;;
+esac

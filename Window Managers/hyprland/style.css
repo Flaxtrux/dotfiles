@@ -1,0 +1,55 @@
+/* Ayaka palette */
+@define-color background rgba(38, 38, 38, 0.45);
+@define-color foreground #e6e6e6;
+@define-color surface #404040;
+@define-color accent #e65c5c;
+@define-color green #66cc66;
+@define-color yellow #ffcc66;
+@define-color blue #6699ff;
+@define-color cyan #66cccc;
+@define-color magenta #cc66cc;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", monospace;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @background;
+    color: @foreground;
+}
+
+#workspaces button {
+    padding: 0 10px;
+    color: #808080;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: @accent;
+    border-bottom: 2px solid @accent;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: @foreground;
+}
+
+#clock,
+#pulseaudio,
+#network,
+#battery,
+#tray {
+    padding: 0 10px;
+}
+
+#clock { color: @foreground; font-weight: bold; }
+#pulseaudio { color: @magenta; }
+#network { color: @cyan; }
+#battery { color: @green; }
+#battery.warning { color: @yellow; }
+#battery.critical { color: @accent; }
+#network.disconnected, #pulseaudio.muted { color: @surface; }

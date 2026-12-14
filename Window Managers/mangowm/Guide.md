@@ -12,6 +12,17 @@ sudo pacman -S emacs-wayland foot wmenu wl-clipboard grim slurp swaybg waybar th
 ```bash
 ```
 ---
+## Autoinstall
+```bash
+cd ~/dotfiles/Window\ Managers/mangowm
+./install.sh              # packages (AUR helper required) + configs
+./install.sh --skip-deps  # configs/scripts only
+```
+Arch-only (`mangowc-git` is in the AUR). The script looks for `yay` or `paru`,
+installs the packages above, backs up replaced files under
+`~/.local/share/wm-dotfiles-backups/<timestamp>/`, copies the configs and
+scripts, and installs `snip` to `/usr/local/bin`.
+---
 ## File Structure
 ```
 ~/.config/mango/
