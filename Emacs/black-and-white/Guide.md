@@ -5,7 +5,8 @@
 ```bash
 sudo pacman -S emacs-wayland git adobe-source-code-pro-fonts tinymist \
   texlive-xetex texlive-latexrecommended texlive-latexextra \
-  texlive-fontsrecommended texlive-plaingeneric texlive-binextra
+  texlive-fontsrecommended texlive-plaingeneric texlive-binextra \
+  graphviz
 yay -S powershell-bin
 ```
 Reload the font cache with `fc-cache -fv`.

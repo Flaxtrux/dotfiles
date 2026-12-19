@@ -670,13 +670,19 @@ La salida es interactiva (comint), así que se puede escribir en ella."
               (expand-file-name "notes.org" org-directory)))
 
   ;; Babel: enable only these languages. PowerShell/pwsh stays disabled.
+  ;; `dot' (Graphviz) is used for diagrams in presentations.
   (with-eval-after-load 'org
     (org-babel-do-load-languages
      'org-babel-load-languages
      '((org . t)
        (shell . t)
        (python . t)
-       (emacs-lisp . t))))
+       (emacs-lisp . t)
+       (dot . t)))
+    ;; Don't ask for confirmation when evaluating/exporting `dot' blocks;
+    ;; every other language still asks.
+    (setq org-confirm-babel-evaluate
+          (lambda (lang _body) (not (string= lang "dot")))))
 
   ;; Exporters, loaded once Org's export framework is available.
   ;; `ox-beamer' registers the "beamer" class in `org-latex-classes';

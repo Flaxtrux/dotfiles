@@ -25,7 +25,7 @@ Emacs_Installer() {
     echo "${CIAN}${NEGRITA}==> Instalando Emacs${NC}"
     sudo pacman -S --needed emacs-wayland git adobe-source-code-pro-fonts tinymist \
         texlive-xetex texlive-latexrecommended texlive-latexextra \
-        texlive-fontsrecommended texlive-plaingeneric texlive-binextra
+        texlive-fontsrecommended texlive-plaingeneric texlive-binextra graphviz \
     if [ -n "$AUR" ]; then
         "$AUR" -S --needed powershell-bin
     else
